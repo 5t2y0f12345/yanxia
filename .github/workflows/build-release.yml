@@ -1,0 +1,44 @@
+name: Build and test Yanxia
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-only-test-password
+          MYSQL_ROOT_HOST: '%'
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-only-test-password"
+          --health-interval=10s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+        env:
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_TEST_USER: root
+          MYSQL_TEST_PASSWORD: ci-only-test-password
+      - run: npm run build
+      - name: Package deployable files
+        run: >-
+          tar -czf yanxia-deploy.tar.gz
+          dist server database deploy scripts docs
+          package.json package-lock.json compose.bt2g.yaml compose.mysql.yaml ecosystem.config.cjs
+          .env.example .dockerignore README.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yanxia-deploy
+          path: yanxia-deploy.tar.gz
+          retention-days: 14

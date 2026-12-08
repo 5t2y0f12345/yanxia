@@ -1,0 +1,74 @@
+# 宝塔 Nginx 占用 80/443；本配置仅将应用绑定到宿主机回环地址。
+name: yanxia-bt
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    command:
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=30
+      - --performance-schema=OFF
+      - --table-open-cache=256
+      - --tmp-table-size=16M
+      - --max-heap-table-size=16M
+      - --innodb-redo-log-capacity=128M
+      - --binlog-expire-logs-seconds=259200
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-yanxia}
+      MYSQL_USER: ${MYSQL_USER:-yanxia}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请先设置数据库密码}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请先设置 root 密码}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u$$MYSQL_USER -D $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 18
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    networks: [database]
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.bt2g
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cpus: 1.0
+    stop_grace_period: 90s
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=256
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+      PORT: 3001
+      TRUST_PROXY: 1
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - admin_private:/app/private
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    networks: [database, outbound]
+volumes:
+  mysql_data:
+  admin_private:
+networks:
+  database:
+    internal: true
+  outbound:

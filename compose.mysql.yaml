@@ -1,0 +1,41 @@
+# 本教程仅启动数据库；Node 由 PM2 管理，HTTPS 由宝塔 Nginx 管理。
+name: yanxia-mysql
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    mem_limit: 768m
+    cpus: 1.0
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-yanxia}
+      MYSQL_USER: ${MYSQL_USER:-yanxia}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?请填写数据库用户密码}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?请填写数据库root密码}
+    ports:
+      - '127.0.0.1:3307:3306'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --innodb-buffer-pool-size=128M
+      - --max-connections=30
+      - --performance-schema=OFF
+      - --tmp-table-size=16M
+      - --max-heap-table-size=16M
+      - --table-open-cache=256
+      - --innodb-redo-log-capacity=128M
+      - --binlog-expire-logs-seconds=259200
+    healthcheck:
+      test: ['CMD-SHELL', 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --user="$$MYSQL_USER" --host=127.0.0.1 --execute="SELECT 1" "$$MYSQL_DATABASE" >/dev/null']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+volumes:
+  mysql_data:

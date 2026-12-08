@@ -1,0 +1,51 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> yanxia-prompt-library@1.1.0 test
+> node --test tests/*.test.js
+
+✔ AI correction publishes only the fixed snapshot and preserves original and audit (34.253124ms)
+AI review fallback: Error
+✔ uncertain semantic verification and provider failure never auto-publish (22.015426ms)
+✔ severe supported rejection produces an actionable author-facing reason (12.750409ms)
+✔ editing a queued draft prevents the stale AI result from being applied (9.030746ms)
+✔ two workers cannot apply the same submission twice (12.133571ms)
+✔ assist mode records suggestions without deciding, and off mode avoids API calls (13.293965ms)
+✔ public catalogue and dynamic counts begin with 24 prompts (43.054976ms)
+✔ registration requires a single-use six-digit code and allows different email providers (128.542101ms)
+✔ superadmin has a stable login name and must replace initial password (143.093395ms)
+✔ private prompts are isolated and edits require current version (16.109609ms)
+✔ anonymous-source submissions are accepted; approval publishes a separate snapshot (22.024931ms)
+✔ private changes do not alter the approved public version; reapproval preserves its id (21.619572ms)
+✔ favorites persist, support folders, and indicate unavailable content safely (22.797532ms)
+✔ superadmin delegates scoped permissions; editor cannot review or delegate (69.121792ms)
+✔ category CRUD is reflected in sidebar data; deleting an occupied category is blocked (15.178539ms)
+✔ rejection requires a reason and is visible to the author (16.960517ms)
+✔ CSRF, origin checks and unsafe source URLs reject invalid requests (5.113877ms)
+✔ trash, restore, history and revision reversion preserve review boundaries (17.969594ms)
+✔ verification codes throttle resends and lock after five failures (21.717609ms)
+✔ email reset revokes all previous sessions and consumes the code (114.91867ms)
+✔ exports contain only owned prompts; audit logs capture moderation and role changes (5.915353ms)
+✔ feedback is private, visible to the author and permitted administrators, and persists an email job (31.752885ms)
+✔ online replies, stale-version protection, closure and author follow-up preserve a full thread (34.605974ms)
+✔ mail failures retain feedback, retry durably, and missing SMTP leaves notifications queued (33.161933ms)
+✔ feedback permission is independently assignable and grants no content or delegation access (54.715756ms)
+✔ SSE pushes new feedback after commit and invalidates a revoked administrator connection (3008.548594ms)
+✔ concurrent feedback submissions cannot exceed the per-user hourly limit (76.170441ms)
+✔ credentialed cross-origin API requires exact origin and permits only expected preflight headers (49.483229ms)
+✔ cross-site cookies require secure transport and origins cannot include repository paths or credentials (1.394966ms)
+✔ unchanged and genuinely small corrections pass structural guard (4.715509ms)
+✔ variables, numeric facts, code and negation are immutable (0.454924ms)
+✔ large rewrites, empty output and contradictory fields are manual (0.494534ms)
+✔ authors can decline automatic changes (0.61159ms)
+✔ a rejection requires an allowed issue and exact source evidence (0.979903ms)
+✔ bounded edit distance handles insertions, deletions, Unicode and long text (53.885837ms)
+✔ usernames accept 2–4 Chinese or Latin characters and reject out-of-range lengths (3.23995ms)
+✔ passwords accept eight or more characters with uppercase, lowercase and a digit (0.511259ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4425.552258

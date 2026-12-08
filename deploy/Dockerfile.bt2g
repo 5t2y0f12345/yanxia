@@ -1,0 +1,13 @@
+# dist 由交付包或 GitHub Actions 提前构建，避免在 2GB 服务器上编译前端。
+FROM node:24-bookworm-slim
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY dist ./dist
+COPY server ./server
+COPY database ./database
+RUN mkdir private && chown node:node private
+USER node
+EXPOSE 3001
+CMD ["node", "server/index.js"]

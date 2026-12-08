@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 140" fill="none" role="img" aria-labelledby="study-title">
+  <title id="study-title">晴窗读帖，一枝梅香</title>
+  <defs><clipPath id="window-view"><circle cx="121" cy="65" r="50"/></clipPath></defs>
+  <!-- 完整圆窗留在画布内，远景限制在窗框中。 -->
+  <circle cx="121" cy="65" r="50" fill="#eeeee3" stroke="#9aab92" stroke-width="1.2"/>
+  <g clip-path="url(#window-view)">
+    <circle cx="142" cy="42" r="9" fill="#d7b78c" opacity=".65"/>
+    <path d="M62 91 92 57 119 83 140 64 180 100V119H62Z" fill="#dce2d4"/>
+    <path d="m65 105 43-34 24 23 24-13 28 26v15H65Z" fill="#cbd5c5"/>
+    <path d="M65 106q49-13 110 0" stroke="#a9b9a0" stroke-width="1.1"/>
+  </g>
+  <circle cx="121" cy="65" r="54" stroke="#b2bba4" stroke-width="1"/>
+  <path d="M24 126h232" stroke="#a8b49c" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- 书封、书页、书脊依次绘制，填色遮住后景，避免穿透交叠。 -->
+  <path d="m35 121 10-30q32-7 63 5 31-12 62-5l12 30q-41-6-74 4-34-10-73-4Z" fill="#dde2d4" stroke="#74866b" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="m41 115 9-29q30-4 58 8 29-12 58-8l10 29q-37-6-68 5-31-11-67-5Z" fill="#faf8f0" stroke="#74866b" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M108 94v26M57 94q21-1 41 7M55 101q22-1 43 7M53 108q23-1 45 7M118 101q20-8 40-7M118 108q21-8 42-7M118 115q22-8 44-7" stroke="#b2b69d" stroke-width="1" stroke-linecap="round"/>
+  <path d="m125 91 4 15 4-3 5 1-4-16" fill="#ab6250"/>
+  <!-- 枝干从瓶口生长，花朵附着枝端。 -->
+  <g stroke="#7c866a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M218 88q-2-36-22-61m19 40-19-12m16 0 11-20m-19 5-14-3M218 79q11-28 31-35m-16 12 1-15"/>
+    <path d="M209 86h18l-2 12q12 20 1 27h-16q-11-7 1-27Z" fill="#e3e7dc"/>
+    <path d="M211 90h14M210 120q8 3 16 0" stroke="#a4b397"/>
+  </g>
+  <g fill="#b36858">
+    <path d="M193 24q-5-5-6 0-4 3 1 6 1 5 5 1 5 0 3-4 1-4-3-3ZM222 32q-4-4-5 0-4 2 0 5 0 4 4 2 5 1 4-3 2-4-3-4ZM249 41q-4-5-6-1-4 1-1 5-1 4 3 3 4 3 5-1 4-3-1-6Z"/>
+    <ellipse cx="192" cy="54" rx="3.5" ry="2.5" transform="rotate(25 192 54)"/>
+    <ellipse cx="234" cy="40" rx="2.6" ry="3.5" transform="rotate(25 234 40)"/>
+    <ellipse cx="187" cy="36" rx="3.4" ry="2.4"/>
+  </g>
+  <g fill="#d8b986"><circle cx="191" cy="27" r="1.3"/><circle cx="220" cy="35" r="1.3"/><circle cx="246" cy="44" r="1.3"/></g>
+</svg>
